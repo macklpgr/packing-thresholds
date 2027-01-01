@@ -32,7 +32,7 @@
 \color{coal}\thispagestyle{first}
 \noindent{\fontsize{23}{27}\selectfont\bfseries Two thresholds for packing dimensions\\[3pt] of projections of graphs\par}
 \vspace{10pt}
-\noindent Mack Grenfell\hfill{\small 31 December 2026}\par
+\noindent Mack Grenfell\hfill{\small v1.0.1 \enspace 1 January 2027}\par
 \vspace{15pt}
 \noindent Consider the part of the graph of a continuous $F:[0,1]\to\R$ over a measurable set $E$ of positive length. All nonhorizontal projections, up to fixed scalings, have the form $p_t(E)$ with $p_t(x)=F(x)+tx$. How many can lose packing dimension, and by how much? Write
 \[
@@ -73,10 +73,17 @@ For finite configurations record the vector of ratios of the logs of the image s
 
 For three slopes $b<c<e$ take $x=i+\gamma j$, $y=-bi-c\gamma j$, with $i,j\in\{0,1\}$ and $\gamma=(e-b)/(e-c)>1$. The first coordinates are distinct. The three ratios are $1/2,1/2,(\log 3)/2$ and all others are at most one. Mix with mass $1/5$ on the configuration $y=-ex$ with two inputs, leaving mass $4/5$ on the four points. Each of the three ratios is at most $q=2\log(3)/5<2/3$. Give this mixture weight $1/(1-q)$ and each remaining $t$ weight one on a configuration $y=-tx$. Normalizing shows $d(T)\le1-1/(|T|-3+1/(1-q))<1-1/|T|$.
 
-\paragraph{From packing dimension to bins.}
-We use the standard characterization of packing dimension by countable covers with bounded upper box dimension \cite{bp}. Given a finite list, bound each $\dpn p_t(E)$ from above with an arbitrarily small slack by such a cover. Closing each bounded piece preserves upper box dimension. Pull the covers back and select a common positive-measure intersection, then a compact subset of positive measure. Thus for lower bounds we may work on such a compact $E$ with $\db p_t(E)\le b_t$.
+\paragraph{Arithmetic patterns.}
+Cowen-Breen, Karangozishvili, Varadarajan and Wang \cite[proof of Theorem 2.6 and Theorem 3.12]{ckvw} identify the optimal packing dimension for patterns based at every point of $[0,1]$ with a finite pattern exponent. For rational $T$ choose rational $c<\min T$ and put $U=\{1/(t-c):t\in T\}$. Then
+\[
+           (y+tx)/(t-c)=x+z/(t-c),\qquad z=y+cx.
+\]
+Thus the union of the rescaled images contains $x+zU$ at each input and has size between $M$ and $|T|M$. Conversely, given such patterns set $y=z-cx$. For the finite problem map a basis of the rational span of the coordinates into $\mathbb Q$ off the finitely many hyperplanes of unwanted coincidences. Translate heights to make $z>0$ and clear all denominators. Applied to a $k$-fold product this gives at most $|T|M^k$ points for $D^k$ basepoints, so their finite exponent is $d(T)$. Part 3 requires $z=F(x)+cx$ with $F$ continuous and satisfying (1), and attains the bound on a common full-measure set. A vertical translation of $F$ makes $z>0$ throughout.
 
-For rational $T$ multiply $F$ and the slopes by a common denominator. Take one sample $u$ per occupied dyadic cell of length $2^{-N}$ in $E$. The points $(\lfloor 2^Nu\rfloor,\lfloor2^NF(u)\rfloor)$ have $D\ge2^N|E|$ and $M\le 2^{N\max b_t+o(N)}$, since the projected integers differ from $\lfloor 2^Np_t(u)\rfloor$ by $O_T(1)$. Thus $\max b_t\ge d(T)$, even without (1).
+\paragraph{From packing dimension to bins.}
+We use the standard characterization of packing dimension by countable covers with bounded upper box dimension \cite[Proposition 2.7.1]{bp}. Given a finite list, bound each $\dpn p_t(E)$ from above with an arbitrarily small slack by such a cover. Closing each bounded piece preserves upper box dimension. Pull the covers back and select a common positive-measure intersection, then a compact subset of positive measure. Thus for lower bounds we may work on such a compact $E$ with $\db p_t(E)\le b_t$.
+
+For rational $T$ multiply $F$ and the slopes by a common denominator $q$. We have $d(qT)=d(T)$ by $(x,y)\mapsto(x,qy)$. Take one sample $u$ per occupied dyadic cell of length $2^{-N}$ in $E$. The points $(\lfloor 2^Nu\rfloor,\lfloor2^NF(u)\rfloor)$ have $D\ge2^N|E|$ and $M\le 2^{N\max b_t+o(N)}$, since the projected integers differ from $\lfloor 2^Np_t(u)\rfloor$ by $O_T(1)$. Thus $\max b_t\ge d(T)$, even without (1).
 
 \newpage
 \section{A martingale stopped at gaps in the input set}
@@ -120,7 +127,7 @@ Write $N=Kn$ and $Q_t=\lfloor 2^Np_t(U)\rfloor$. We will use simple decoding. On
 Then $Q_t$ locates $U$ to within $O_T(2^{-i-k})$ by inverting $L_i(x)+tx$, provided $i+k\le N$. Thus the next $k$ bits cost only $O_T(1)$ bits given the prefix and $Q_t$. A flag for failure costs one bit and failure itself costs at most $k$ extra bits. For a fixed finite list, all but at most one slope satisfy the slope condition, with $c_T>0$ fixed by separation and growth at infinity.
 
 \paragraph{Case I.}
-If (3) fails along a subsequence with $V_N-V_n\to0$, Jensen gives $\E[|T_N-T_n|/(1+|T_n|)]\to0$. By the martingale maximal inequality the maximum normalized change throughout the block tends to zero in probability. On $G$ this applies to $S_i$. Since
+If (3) fails along a subsequence with $V_N-V_n\to0$, Jensen gives $\E[|T_N-T_n|/(1+|T_n|)]\to0$. Doob's weak $L^1$ inequality for the martingale $(T_i-T_n)/(1+|T_n|)$, $n\le i\le N$, gives the same convergence in probability for the maximum absolute normalized change. On $G$ this applies to $S_i$. Since
 \[
           |L_{i+1}(U)-L_i(U)|\le 2^{-i-1}|S_{i+1}-S_i|,
 \]
@@ -134,18 +141,23 @@ for the selected slope, a contradiction for large fixed $k$.
 Suppose $V_N-V_n=o(n)$ along good scales. For $R_i=|T_{i+1}-T_i|/(1+|T_i|)$ the potential gives $\sum_{n\le i<N}\E\phi(R_i)=o(n)$, hence $\sum_{n\le i<N}\E R_i=o(n)$ by Jensen.
 
 \newpage
-For each path mark starts $i$ if some interval $[i,i+l)$ ending by $N$ has average $R$ above $\delta>0$. Taking such intervals successively from the first uncovered marked start covers the marks by disjoint intervals. Hence their expected count is at most $\delta^{-1}\sum\E R_i=o(n)$. At an unmarked start on $G$ we have $1+|S_{i+h}|\le(1+|S_i|)e^{\delta h}$ and $R_{i+h}\le(h+1)\delta$ where defined. Thus
+On each path mark $i\in[n,N)$ if some interval $[i,i+l)$ ending by $N$ has average $R$ above $\delta>0$. Taking such intervals successively from the first uncovered marked start covers the marks by disjoint intervals. Hence their expected count is at most $\delta^{-1}\sum\E R_i=o(n)$. At an unmarked start on $G$ we have $1+|S_{i+h}|\le(1+|S_i|)e^{\delta h}$ and $R_{i+h}\le(h+1)\delta$ where defined. Thus
 \[
  \frac{2^i|F(U)-L_i(U)|}{1+|S_i|}
  \le\sum_{h\ge0}2^{-h-1}e^{\delta h}(h+1)\delta+C2^{i-N}\ph(N).
 \]
 Fix $k$, choose $\delta$ sufficiently small, and drop the last $\lceil3\log N\rceil$ levels. This proves the decoding error bound on all remaining unmarked starts.
 
-Condition on $G$ and take disjoint $k$-bit blocks starting from $n$. On each prefix choose $r-1$ separated projections. For each selected projection the conditional entropy of that block given the projection bin and prefix is $O_T(1)$ plus at most $k$ times the conditional failure probability. On the other hand, the total deficit of the input block entropies given their prefixes from $k$ bits each is $O(1)$, since $H(D_N\mid G)\ge N+\log\PP(G)$. Summing conditional mutual informations over the list and blocks gives
+For the remaining disjoint $k$-bit blocks starting at $n,n+k,\ldots$, put $X_i=D_{i+k}$ and $f_i=\PP(i\text{ marked}\mid G)$. On each prefix choose $r-1$ separated slopes. Charging a flag and bounded ambiguity on success costs at most $L_T$ bits per selected slope, apart from the $k$ bits on failure. Averaging over prefixes and using nonnegativity for the other slope gives
 \[
- \sum_t H(Q_t\mid G)\ge (r-1)(N-n)-O_T(N/k)-o_k(N).
+ \sum_t I(Q_t;X_i\mid D_i,G)
+ \ge (r-1)\big(H(X_i\mid D_i,G)-L_T-kf_i\big).
 \]
-Indeed the unselected contributions are nonnegative and for each projection the chain rule bounds its contributions by its entropy. This contradicts the upper box bounds for large $k$ and proves (3).
+Now $\sum_i f_i\le o(n)/\PP(G)$ and by the chain rule
+\[
+ \sum_i(k-H(X_i\mid D_i,G))\le N-H(D_N\mid G)\le-\log\PP(G).
+\]
+For each $t$ the chain rule also gives $\sum_i I(Q_t;X_i\mid D_i,G)\le H(Q_t\mid G)$. Thus $\sum_t H(Q_t\mid G)\ge (r-1)(N-n)-O_T(N/k)-o_k(N)$. This contradicts the upper box bounds for large $k$ and proves (3).
 
 \section{Large slopes cannot persist on the surviving cells}
 Put $m=Kn$ and $M=Km$ for a good $n$. Fix $\epsilon>0$ and set $h=\epsilon n^\sigma$ in Case II. In Case I instead fix $h>8(1+|s|)$. We claim that
@@ -153,14 +165,28 @@ Put $m=Kn$ and $M=Km$ for a good $n$. Fix $\epsilon>0$ and set $h=\epsilon n^\si
  \E[|S_m|\mathbf 1_{\{\tau>m\}}]\le
  2h+C\ph(M)\big(\PP(m<\tau\le M)+2n^{-1/2}\big). \tag{4}
 \]
-Start on $\{\tau>m,S_m\ge h\}$. Stop at density exit, the first slope below $h/2$, or $M$, whichever comes first. By optional sampling the contribution from a slope drop is at most $h/2$, and an exit costs at most $C\ph(M)$ times its probability. It remains to bound the event $B_n$ of no exit and slopes at least $h/2$ from $m$ through $M$. Use the same argument with signs reversed and bound the initial small slopes by $h$.
+For either sign put $A_\pm=\{\tau>m,\ \pm S_m\ge h\}$ and
+\[
+ B_n^\pm=\{\tau>M,\ \pm S_i\ge h/2\text{ for }m\le i\le M\}.
+\]
+On $A_\pm$ stop at density exit, the first $\pm S_i<h/2$, or $M$, whichever comes first. Charging ties to exit, optional sampling gives
+\[
+ \E[\pm S_m\one_{A_\pm}]\le
+ \tfrac h2\PP(A_\pm)+C\ph(M)\big(\PP(A_\pm\cap\{m<\tau\le M\})+\PP(B_n^\pm)\big).
+\]
+Sum the two bounds and charge $h$ for the remaining slopes. It suffices to show $\PP(B_n^\pm)<n^{-1/2}$ eventually for each sign.
 
 \newpage
-Suppose $\PP(B_n)\ge n^{-1/2}$ infinitely often. Conditional on this event, a union of level $M$ cells, we have $H(D_M\mid B_n)=M+\log\PP(B_n)$. Each such cell meets $E$. By (1) the entropy of $Q=\lfloor2^Mp_s(U)\rfloor$ on this event is at most $b_sM+o(M)$, since each occupied bin on $E$ generates at most $O_{C,s}(1+\ph(M))$ nearby possibilities.
+Write $B_n$ for either event. Suppose $\PP(B_n)\ge n^{-1/2}$ infinitely often. Conditional on this event, a union of level $M$ cells, we have $H(D_M\mid B_n)=M+\log\PP(B_n)$. Each such cell meets $E$. By (1) the entropy of $Q=\lfloor2^Mp_s(U)\rfloor$ on this event is at most $b_sM+o(M)$, since each occupied bin on $E$ generates at most $O_{C,s}(1+\ph(M))$ nearby possibilities.
 
-Martingale orthogonality gives $\sum_{i<M}\E|S_{i+1}-S_i|^2\le C^2\ph(M)^2$. The interpolation bound, Cauchy--Schwarz with weights $2^{i-l-1}$ for $i\le l<M$, and the terminal error $C2^{-M}\ph(M)$ therefore give
+Write $a_l=|S_{l+1}-S_l|$. Martingale orthogonality gives $\sum_{l<M}\E a_l^2\le C^2\ph(M)^2$. By interpolation,
 \[
-                 \sum_{i<M}\E[2^{2i}|F(U)-L_i(U)|^2]=O_C(\ph(M)^2).
+ 2^i|F(U)-L_i(U)|\le \sum_{l=i}^{M-1}2^{i-l-1}a_l+C2^{i-M}\ph(M).
+\]
+The weights sum to at most one both for fixed $i$ and for fixed $l$. Weighted Cauchy--Schwarz and summation therefore give
+\[
+ \sum_{i<M}\E[2^{2i}|F(U)-L_i(U)|^2]
+ \le 2\sum_{l<M}\E a_l^2+2C^2\ph(M)^2\sum_{i<M}4^{i-M}=O_C(\ph(M)^2).
 \]
 Conditional on $B_n$, the expected number of starts with $2^i|F(U)-L_i(U)|> h2^{-k}/16$ is at most $O_{C,k}(\ph(M)^2 n^{1/2}/h^2)=O_{C,k,\epsilon}(n^{7/10})$. On all others the slope satisfies $|S_i+s|\ge h/4$ for $m\le i<M$ and large $n$. The same inversion as before decodes the next $k$ bits with $O(1)$ extra bits on success. Sending the first $m$ bits gives
 \[
@@ -175,11 +201,15 @@ List sufficiently large good scales in increasing order $n_1,\ldots,n_L$. Write 
  \le \sum_i w_i'(V_{Kn_i}-V_{n_i})
  \le \sum_i(w_i'-w_{i+1}')V_{Kn_i}.
 \]
-The stopped contribution on the right is $O_C(1)$. Indeed on $\tau=l$ the sum of weights from the first $Kn_i\ge l$ onwards is at most $1/\ph(l)$, cancelling $|S_l|\le C\ph(l)$. For the surviving part use (4). The exit events are disjoint, and $\sum_i n_i^{-1/2}<\infty$. Thus Case I has bounded right side and Case II has right side at most $O_{C,\epsilon}(1)+2\epsilon\sum_i w_i'n_i$. Choose $2\epsilon<c$ and apply (2). This proves both restrictions.
+The stopped contribution on the right is $O_C(1)$. Indeed on $\tau=l$, if $a$ is the first index with $Kn_a\ge l$, then
+\[
+ \sum_{i=a}^L(w_i'-w_{i+1}')\phi(S_l)=w_a'\phi(S_l)\le C\ph(l)/\ph(K^2n_a)\le C.
+\]
+If there is no such index the contribution is zero. For survivors use (4) and $(w_i'-w_{i+1}')\ph(K^2n_i)\le1$. The exit events are disjoint, and $\sum_i n_i^{-1/2}<\infty$. Thus Case I has bounded right side and Case II has right side at most $O_{C,\epsilon}(1)+2\epsilon\sum_i w_i'n_i$. Choose $2\epsilon<c$ and apply (2). This proves both restrictions.
 
 \newpage
 \section{Prescribing all exceptional directions}
-Suppose $A<\infty$ and $B=\infty$. First take $\sum_t\lambda_t=1$. The nonzero masses form a probability list on countably many slopes. Our goal is to use slope $-t$ on a proportion $\lambda_t$ of the binary digits of almost every input.
+Suppose $A<\infty$ and $B=\infty$. First take $\sum_t\lambda_t=1$. The nonzero masses form a probability list on countably many slopes. Discard the countably many grid endpoints in all digit encodings. Our goal is to use slope $-t$ on a proportion $\lambda_t$ of the binary digits of almost every input.
 
 Let $H(n)=\min(\ph(\max(1,\lfloor n/2\rfloor)),n^2)$. In the epoch $2^j\le n<2^{j+1}$ use the slope cap $M_j=H(2^j)$. We have $\sum 1/M_j<\infty$. Choose nondecreasing integers $q_j\to\infty$ sufficiently slowly that
 \[
@@ -205,15 +235,20 @@ Conditional mean absolute slope increases by at most $2|u|$ per block by the tri
 \[
                       2(|v|+q_j)/M_j + 2^{-l}.
 \]
-It tends to zero in expectation. Moreover, immediately following an ordinary block $|v|\le q_j$ (choose $q_j$ nondecreasing). Hence probabilities of entering an exceptional run are summable, because $\sum q_j^2/M_j<\infty$ and $l\ge\lfloor2^j/q_j\rfloor$. Almost surely only finitely many such runs begin, and an infinite final run has probability zero since the marginal probabilities tend to zero.
+It tends to zero in expectation. Immediately after an ordinary block $|v|\le q_j$, even across an epoch boundary. Thus
+\[
+ \PP(\text{an exceptional run begins in epoch }j)
+ \le 4q_j^2/M_j+q_j2^{-\lfloor2^j/q_j\rfloor},
+\]
+summable since $q_j\le j$ and $\sum q_j^2/M_j<\infty$. Almost surely only finitely many such runs begin, and an infinite final run has probability zero since the marginal probabilities tend to zero.
 
 \paragraph{Reading the projections.}
-Fix a last permitted exception and the corresponding finite input prefix. On subsequent ordinary children the projected left endpoint increment is the horizontal increment times $u+t$, since ordinary children form an initial segment. Thus for a fixed $t$ all blocks targeting $-t$ cost zero digits to specify this increment. At block endpoints $n$, projected endpoints need at most $(1-\lambda_t)n+o(n)$ bits. The modulus adds $O(\log(n+2))$ bits using the quadratic cap in the tail estimate. Consecutive block endpoints have ratio tending to one. Hence upper box dimension is at most $1-\lambda_t$ on each such piece. Their countable union has full length. By part 2 of Theorem~\ref{main} equality holds on this union and on every positive-measure subset of it.
+Fix a last permitted exception and the corresponding finite input prefix. On subsequent ordinary children the projected left endpoint increment is the horizontal increment times $u+t$, since ordinary children form an initial segment. Thus for a fixed $t$ all blocks targeting $-t$ cost zero digits to specify this increment. At block endpoints $n$, projected endpoints need at most $(1-\lambda_t)n+o(n)$ bits. The modulus adds $O(\log(n+2))$ bits using the quadratic cap in the tail estimate. Consecutive block endpoints have ratio tending to one. Hence upper box dimension is at most $1-\lambda_t$ on each such piece. Their countable union has full length. By part 2 of Theorem~\ref{main} the packing dimension equals $1-\lambda_t$ on this union and on every positive-measure subset of it.
 
 If the masses sum to less than one, complete the list twice by assigning the remaining mass to two distinct slopes respectively. Paste the two functions on the half intervals, scaling both axes by $1/2$ and translating for continuity. This preserves (1) up to a constant. On the union of the two scaled full-measure sets each projection has dimension the larger of its two dimensions, giving the prescribed deficits on the union. For a realization stable under restriction see Theorem~\ref{local}.
 \newpage
 \section{Filling every digit}
-For this section and the next choose a common denominator $q$ and use $qT\subset\Z$. Scaling heights by $q$ preserves $d(T)$. After constructing the function for $qT$, divide it by $q$ to return to $T$.
+Fix a common denominator $q$ and put $d=d(T)=d(qT)$. In this section and the next relabel $qT\subset\Z$ as $T$. Divide the resulting function by $q$ to return to the original slopes.
 
 We adapt the discretization and covering argument of Green and Ruzsa \cite[proof of Proposition 2.1 and Lemma A.1]{gr} to finitely many integer projections. The upper bounds require a finite graph defined on \emph{every} digit of a radix. The same digit lemma is used in the companion paper \emph{How smooth can a sum--difference construction be?} Write $[B]=\{0,\ldots,B-1\}$.
 \begin{lemma}\label{digits}
@@ -224,14 +259,20 @@ For every $\epsilon>0$ and arbitrarily large integers $B$, there is $g:[B]\to[B]
 \]
 \end{lemma}
 \begin{proof}
-Start with a finite configuration having $\log M/\log D<d+\epsilon/2$. Keep one point for each $x$. Take the $k$-fold product, with $B=D^k$ distinct first coordinates in $\R^k$. Choose a random additive map $\psi$ from the subgroup generated by all input and output vectors to $\R/\Z$, by giving a free abelian basis independent uniform circle values. Such a basis exists since this is a finitely generated torsion-free abelian group. Each nonzero difference maps uniformly onto the circle. Put $q(x)=\lfloor B\{\psi(x)\}\rfloor$, with braces denoting the representative in $[0,1)$.
+Start with a finite configuration having $\log M/\log D<d+\epsilon/2$. Keep one point for each $x$. Take the $k$-fold product, with $B=D^k$ distinct first coordinates in $\R^k$. Choose a random additive map $\psi$ from the subgroup generated by all input and output vectors to $\R/\Z$, by giving a free abelian basis independent uniform circle values. Such a basis exists since this is a finitely generated torsion-free abelian group. Each nonzero difference maps uniformly onto the circle. Put $\beta(x)=\lfloor B\{\psi(x)\}\rfloor$, with braces denoting the representative in $[0,1)$.
 
-For distinct $x,x'$ the chance of $q(x)=q(x')$ is at most $2/B$, since the circle difference must be within $1/B$ of zero. The expected number of ordered collisions including the diagonal is at most $3B$. Thus some map occupies at least $B/3$ bins by Cauchy--Schwarz. Choose one point per occupied bin $i=q(x)$ and give it height $q(y)$. For each integer $t$, $q(y)+tq(x)$ differs from $q(y+tx)$ by a bounded integer depending on $T$ and a multiple of $B$ with bounded multiplier. Thus there are $O_T(M^k)$ projected values.
+For distinct $x,x'$ the chance of $\beta(x)=\beta(x')$ is at most $2/B$, since the circle difference must be within $1/B$ of zero. The expected number of ordered collisions including the diagonal is at most $3B$. Thus some map occupies at least $B/3$ bins by Cauchy--Schwarz. Choose one point per occupied bin $i=\beta(x)$ and give it height $\beta(y)$. For $t\in T$, additivity modulo one gives
+\[
+ \beta(y)+t\beta(x)=\beta(y+tx)+aB+b,\qquad a,b\in\Z,\quad |a|+|b|=O_T(1).
+\]
+Indeed the wrap around the circle and the rounding error are both bounded in terms of $|t|$. Thus there are $O_T(M^k)$ projected values.
 
 Translate the occupied bins cyclically, keeping their heights. At most $O(\log B)$ translates cover $[B]$ since averaging covers at least a third of the remainder at each step. Each translate contributes at most twice as many projected values by wraparound. Choose one height per digit and reset $g(0)=0$. The count is $O_T(M^k\log B)+1$, as required for large $k$.
 \end{proof}
 
 
+\newpage
+\section{The convergent construction}
 \paragraph{Choosing the radices.}
 Assume $B<\infty$ in the notation of Theorem~\ref{main}. To avoid confusing the series with a radix, write $b_j$ for the latter. Let
 \[
@@ -243,8 +284,8 @@ Then $\sum_j 1/M_j<\infty$. Choose nondecreasing radices $b_j\ge3$ with correspo
            \qquad b_j\le j \ \text{eventually}.
 \]
 Indeed without the squared radices the sum converges by condensation, so one can delay each increase past a suitably small tail. Put $P_j=b_1\cdots b_j$, $P_0=1$.
-\newpage
-\section{The convergent construction}
+
+\paragraph{Interpolation.}
 Start with zero at both endpoints of the unit interval. In a cell of length $1/P_{j-1}$ with left endpoint $x$ and incoming slope $v$, proceed as follows. If $b_j(|v|+1)\le M_j$, assign
 \[
                F(x+i/P_j)=F(x)+g_j(i)/P_j,\qquad 0\le i<b_j,
@@ -256,7 +297,7 @@ retaining the old right endpoint. Otherwise subdivide linearly and call this an 
 \]
 Sum geometrically through $2j$ and use the quadratic cap afterwards. Since $j\le n+1$, (1) follows.
 
-The slopes $v_j$ on the random nested cells are a martingale with $\E|v_j|\le2j b_j$, by averaging the explicit list. An exception at any $2^m\le j<2^{m+1}$ requires a maximum absolute slope through $2^{m+1}$ of at least $M_{2^m}/b_{2^{m+1}}-1$. By Doob's maximal inequality its probability is $O(2^m b_{2^{m+1}}^2/M_{2^m})$. Almost surely there are only finitely many exceptions.
+The slopes $v_j$ on the random nested cells are a martingale with $\E|v_j|\le2j b_j$, by averaging the explicit list. An exception at any $2^m\le j<2^{m+1}$ requires a maximum absolute slope through $2^{m+1}$ of at least $M_{2^m}/b_{2^{m+1}}-1$. For large $m$ the ratio $M_{2^m}/b_{2^{m+1}}$ exceeds two by the summability condition. By Doob's maximal inequality the exception probability is $O(2^m b_{2^{m+1}}^2/M_{2^m})$. Almost surely there are only finitely many exceptions.
 
 After the last permitted exception, each projected left endpoint has increments in alphabets of size at most $b_j^{d(T)+\epsilon_j}$ by the digit lemma. The modulus estimate gives only $O(\log(j+2))$ further bits at mesh $1/P_j$. As $\log P_{j+1}/\log P_j\to1$, every projection in the list has upper box dimension at most $d(T)$ on each piece with a prescribed last exception and prefix. The countable union has full length, proving Theorem~\ref{main}.
 
@@ -287,28 +328,35 @@ Upper local dimension on the line is at most one almost everywhere. Indeed on a 
 \paragraph{Choosing the schedule.}
 Fix representatives on a common conull set and one enumeration of $T$. Repeat the block construction of Section 5, now allowing the list for epoch $j$ to depend on the cell at its start. On each such cell use the averages of the prescribed masses there, retaining eligible labels among the first $\lfloor q_j^{1/4}\rfloor$ atoms, using the same test $|t|\le q_j$ on every cell. Assign all unallocated positions after rounding to target $u=q_j$, which escapes every bounded interval. Each epoch uses at most $q_j+1$ possible slopes across all cells. The estimates on continuity and exceptional runs used only the slope caps and $|u|\le q_j$, so hold unchanged.
 
-\newpage
-By dyadic differentiation, for almost every input the empirical fractions of the first $n$ digits assigned to each $-t$ tend to $\lambda_t(x)$. Moreover for each bounded interval $I$ the fraction assigned to $u\in I$ tends to $\sum_{-t\in I}\lambda_t(x)$. Indeed apply differentiation also to the total prescribed mass and to every tail after a fixed index. The latter controls all remaining atoms uniformly as the index tends to infinity. Rounding errors in an epoch tend to zero, and repetition of the short list gives the same estimates at all intermediate precisions as in Section 5. These facts hold on one full-measure set $G$ with finitely many exceptions per path, independently of the direction to be tested.
+Apply dyadic differentiation simultaneously to the masses and every tail $R_m=\sum_{i>m}\lambda_{t_i}$. On one full-measure set $G$ of paths with finitely many exceptions, the fraction of the first $n$ digits assigned to $u\in I$ tends to $\sum_{-t\in I}\lambda_t(x)$ for every bounded interval $I$, including singletons. Indeed on a fixed bounded range the filler eventually disappears. The first $m$ frequencies converge by differentiation and rounding. The remaining frequency has limsup at most $R_m(x)$ since omission and rounding down only reduce the cell average of this tail in a complete list. Incomplete lists cost $o(2^j)$ digits as in Section 5. Thus the limsup discrepancy over all subintervals is at most $2R_m(x)\to0$.
 
+\newpage
 \paragraph{Two counts.}
-Fix a real $t$ and take a precision $n$ at a block endpoint. Through that level the number of blocks is $O(\log^2(n+2))$ and their target sequences and exception flags can be encoded in $o(n)$ bits uniformly. These data determine the block-boundary slopes and interpolation rules along a path. Fix an upper bound on the last exceptional level.
+Fix a real $t$ and take a precision $n$ at a block endpoint. Through that level the number of blocks is $O(\log^2(n+2))$ and their target sequences and exception flags can be encoded in $O(\log^2(n+2)\log\log(n+3))$ bits, using the common list of at most $q_j+1$ labels per epoch. These data determine the block-boundary slopes and interpolation rules along a path. Fix an upper bound on the last exceptional level.
 \begin{enumerate}
 \item For inputs with at least $bn$ digits assigned to $u=-t$, the number of projected bins is at most $2^{(1-b)n+o(n)}$. This is the forward encoding of Section 5 with the extra slope labels.
 \item For inputs with at most $bn$ digits assigned to $|u+t|<\delta$, each projected bin receives inputs of total length at most $2^{-(1-b)n+o(n)}$, for each fixed $\delta>0$.
 \end{enumerate}
 
-For the second count specify the prefix through the exceptional cutoff, increasing to the next block boundary if needed. Given the next block's starting prefix and the projected bin, consider an ordinary block ending at level $l\le n$ with $|u+t|\ge\delta$. At the level $l$ left endpoint the projection agrees with a known affine function of slope $u+t$. Its value is determined within $O_t((l+1)^2 2^{-l})$ by the projected bin and the modulus from the construction. Thus at most $O_{t,\delta}((l+1)^2)$ candidate children remain. Multiplying these costs over all blocks gives $2^{o(n)}$. For the other blocks allow all bits. This bounds the number of input prefixes by $2^{bn+o(n)}$, proving the second count.
+For the second count specify the prefix through the exceptional cutoff, increasing to the next block boundary if needed. Given the next block's starting prefix and the projected bin, consider an ordinary block ending at level $l\le n$ with $|u+t|\ge\delta$. At the level $l$ left endpoint the projection agrees with a known affine function of slope $u+t$. Its value is determined within $O_t((l+1)^2 2^{-l})$ by the projected bin and the modulus from the construction. Thus at most $O_{t,\delta}((l+1)^2)$ candidate children remain. The product over these blocks costs $O_{t,\delta}(\log^3(n+2))=o(n)$ bits. For the other blocks allow all bits. This bounds the number of input prefixes by $2^{bn+o(n)}$, proving the second count.
 
 \paragraph{Passing to dimensions.}
-Group inputs by a fixed last-exception bound and a fixed starting precision from which a given count applies. For the first count each group has projected upper box dimension at most $1-b$, since consecutive block endpoints have ratio tending to one. Also for almost every such input the projected bin has $\mu_t$-mass at least $2^{-(1-b+\epsilon)n}$ eventually for any fixed $\epsilon>0$, by the summable total mass of smaller occupied bins. This bounds the upper local dimension by $1-b$.
+Group inputs by a fixed last-exception bound and a fixed starting precision from which a given count applies. For the first count each group has projected upper box dimension at most $1-b$. Consecutive block endpoints have ratio tending to one, so all dimension bounds extend to intermediate scales. Also for almost every such input the projected bin has $\mu_t$-mass at least $2^{-(1-b+\epsilon)n}$ eventually for any fixed $\epsilon>0$, since the total mass in smaller bins meeting the group is at most $2^{-\epsilon n+o(n)}$. This bounds the upper local dimension by $1-b$.
 
-For the second count denote the pushforward of input length restricted to one group by $\nu$. A ball of radius $2^{-n}$ meets at most four bins, so $\nu$ has lower local dimension at least $1-b$. Every positive-measure subset contains a compact subset of positive measure, to which we may restrict the input measure without increasing any ball mass. The mass distribution principle gives Hausdorff dimension at least $1-b$ for the image of every positive-measure subset of that group. At $\nu$-almost every point the lower local dimension bound also holds for $\mu_t$, since $\nu\le\mu_t$ and the differentiation theorem gives a positive limiting ratio of their ball masses there.
+For the second count denote the pushforward of input length restricted to one group by $\nu$. A ball of radius $2^{-n}$ meets at most four bins, so $\nu$ has lower local dimension at least $1-b$. Every positive-measure subset contains a compact subset of positive measure, to which we may restrict the input measure without increasing any ball mass. The mass distribution principle gives Hausdorff dimension at least $1-b$ for the image of every positive-measure subset of that group. Since $\nu\le\mu_t$, differentiation gives
+\[
+ \lim_{\rho\downarrow0}\frac{\nu(B(y,\rho))}{\mu_t(B(y,\rho))}
+   =\frac{d\nu}{d\mu_t}(y)>0\qquad\text{for }\nu\text{-almost every }y.
+\]
+Thus the same lower local dimension bound holds there for $\mu_t$.
+
+For each fixed $t$ take rational $b$ approaching $\lambda_t(x)$ from below in the first count and from above in the second. In the latter the limiting fraction decreases to $\lambda_t(x)$ as rational $\delta\downarrow0$. This countable argument proves the local dimensions, using the ambient bounds at the endpoints.
+
+For the set statement fix any $t$ and $E\subset G$ as in the theorem. For $b<c$ the first groups cover $E$, giving the packing upper bound. For $b>c$ the second groups over rational $\delta>0$ cover $E$, so one meets it in positive length and gives the Hausdorff lower bound. No inputs are discarded from $G$ for either count.
 
 \newpage
-Take countably many rational thresholds $b$ approaching $\lambda_t(x)$ from below for the first count and from above for the second, choosing rational $\delta$ sufficiently small in the latter. Use the trivial ambient bounds at the endpoints. This proves the claimed local dimensions for each fixed $t$. The two set-dimension bounds use only deterministic counts on $G$, hence apply simultaneously to every $t$ and every stated $E$.
-
 \section{Scope and examples}
-Classical projection theorems control almost every direction. Wu \cite{wu} obtains countability of the exceptional directions for the packing dimensions of projections of planar measures with uniform entropy dimension. Our hypotheses concern a modulus of continuity on a graph. We do not assume uniform entropy dimension. The conclusions here quantify the sum of all losses, determine the transition to a single possible exception, and realize prescribed profiles on positive-length restrictions.
+For a planar probability measure of upper uniform entropy dimension $\alpha$, Wu \cite[Theorem 1.13 and (2.2)]{wu} proves that outside countably many directions every Borel set of positive projected mass has packing dimension at least $\min(1,\alpha)$. Our hypotheses concern the modulus of a graph. Theorem~\ref{main} bounds the sum of the losses when $B$ diverges and allows at most one loss when $A$ diverges.
 
 \paragraph{The distinction between two and three directions.}
 For two distinct projections one always has $\dpn p_t(E)+\dpn p_s(E)\ge1$ by the product bound for packing dimension, since the pair recovers the input. For three projections this argument gives only $3/2$ for their sum. In the middle regime our theorem gives two. In the last regime a smaller sum is possible on a full-measure set, with the optimum of the \emph{largest} of the three tied to a finite projection problem.
@@ -319,9 +367,11 @@ On the whole interval every nonconstant projection is an interval of positive le
 \paragraph{Sharpness of the first restriction.}
 A line of slope $-t$ collapses one projection completely, even for $\ph=1$. Theorem~\ref{main} also shows that two distinct losses can occur as soon as $A$ converges. When $B$ converges use the three-direction construction, in which every one of the three projected dimensions is strictly less than one.
 
+
 \smallskip\noindent\small\textbf{Provenance.} OpenAI Codex developed the arguments and wrote this preprint under Mack Grenfell's direction. Gemini Neon reviewed an earlier draft. No human mathematical verification or peer review is claimed.
 \begin{thebibliography}{9}\footnotesize\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
 \bibitem{bp} C. Bishop and Y. Peres, \href{https://www.math.stonybrook.edu/~bishop/fractalbook.pdf}{Fractals in Probability and Analysis}, Chapter 2.
+\bibitem{ckvw} C. Cowen-Breen, E. Karangozishvili, N. Varadarajan and T. Wang, \href{https://arxiv.org/abs/2011.07056}{Pattern problems related to the arithmetic Kakeya conjecture}.
 \bibitem{gr} B. Green and I. Ruzsa, \href{https://arxiv.org/abs/1712.02108}{On the arithmetic Kakeya conjecture of Katz and Tao}.
 \bibitem{kt} N. Katz and T. Tao, \href{https://arxiv.org/abs/math/9906097}{A new bound on partial sum-sets and difference-sets, and applications to the Kakeya conjecture}.
 \bibitem{shin} T. Shin, \href{https://arxiv.org/abs/2612.36044}{A Gaussian lower bound construction for the sum-difference constant}, 2026.
