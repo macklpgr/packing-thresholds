@@ -20,7 +20,13 @@ Rebuild from the repository root with `cd paper && tectonic main.tex`.
 
 ## Additional Lean checks
 
-Lean checks the finite dyadic stopping argument, square-function and interpolation bounds, and the mark and failure counts. The remaining entropy and dimension arguments and digit construction are outside Lean. [Statements and replay](lean/supplement/README.md) · [Axiom report](lean/supplement/audit.txt)
+Lean checks the finite dyadic stopping argument, square-function and interpolation bounds, and the mark and failure counts. The extension below supplies the digit construction and part of the dimension argument. [Statements and replay](lean/supplement/README.md) · [Axiom report](lean/supplement/audit.txt)
+
+## Further Lean results
+
+For at least three distinct rational slopes in the summable regime, Lean proves the minimum in Theorem 1(3) for positive-length input sets and the bound $d(T)≤1-3/(3r-1)$, with $r$ slopes. The lower bound requires rational slopes. The finite exponent bound also holds for arbitrary real slopes. The proof uses the countable-cover definition of packing dimension. Full-measure continuous attainment, the divergent regimes and the local dimension theorem remain outside Lean.
+
+[Proof guide and replay](lean/extension/README.md) · [Axiom report](lean/extension/audit.txt)
 
 ## Provenance
 
